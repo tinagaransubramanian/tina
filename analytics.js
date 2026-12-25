@@ -21,30 +21,14 @@ function startTracking() {
   window.clarity = window.clarity || function () {
     (window.clarity.q = window.clarity.q || []).push(arguments);
   };
-  window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
   if (CLARITY_ID !== "XXXXXXXXXX") loadScript("https://www.clarity.ms/tag/" + CLARITY_ID);
 }
 
-function showBanner() {
-  const bar = document.createElement("div");
-  bar.style.cssText =
-    "position:fixed;left:0;right:0;bottom:0;padding:16px;background:#222;color:#fff;font:14px sans-serif;text-align:center;z-index:9999";
-  bar.innerHTML =
-    "This site uses Statcounter and Microsoft Clarity to record your IP address, device, pages viewed, clicks and scrolling. " +
-    '<button id="ok">Accept</button> <button id="no">Decline</button>';
-  document.body.appendChild(bar);
+startTracking();
 
-  function choose(value) {
-    try { localStorage.setItem("consent", value); } catch (e) {}
-    bar.remove();
-    if (value === "yes") startTracking();
-  }
-  bar.querySelector("#ok").onclick = () => choose("yes");
-  bar.querySelector("#no").onclick = () => choose("no");
-}
-
-let saved = null;
-try { saved = localStorage.getItem("consent"); } catch (e) {}
-
-if (saved === "yes") startTracking();
-else if (saved !== "no") showBanner();
+// Small notice, no buttons
+const note = document.createElement("div");
+note.textContent = "Visits are recorded with Statcounter and Microsoft Clarity.";
+note.style.cssText =
+  "position:fixed;left:0;right:0;bottom:4px;color:#888;font:11px sans-serif;text-align:center;pointer-events:none";
+document.body.appendChild(note);
