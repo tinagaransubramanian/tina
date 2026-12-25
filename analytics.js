@@ -28,7 +28,8 @@ startTracking();
 
 // Small notice, no buttons
 const note = document.createElement("div");
-note.textContent = "Visits are recorded with Statcounter and Microsoft Clarity.";
+note.textContent = "This site records your activity.";
 note.style.cssText =
-  "position:fixed;left:0;right:0;bottom:4px;color:#888;font:11px sans-serif;text-align:center;pointer-events:none";
+  "position:fixed;left:0;right:0;bottom:4px;color:#fff;background:rgba(0,0,0,.7);padding:8px;font:13px sans-serif;text-align:center;pointer-events:none";
 document.body.appendChild(note);
+setTimeout(() => note.remove(), 3000); // hide after 3 seconds
