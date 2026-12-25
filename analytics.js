@@ -1,7 +1,7 @@
 // Fill in these three values from your own accounts
-const SC_PROJECT = 0;            // Statcounter: the sc_project number
-const SC_SECURITY = "XXXXXXXX";  // Statcounter: the sc_security text
-const CLARITY_ID = "XXXXXXXXXX"; // Clarity: your project ID
+const SC_PROJECT = 13383704;            // Statcounter: the sc_project number
+const SC_SECURITY = "0786812f";  // Statcounter: the sc_security text
+const CLARITY_ID = "zykok6i2di"; // Clarity: your project ID
 
 function loadScript(src) {
   const s = document.createElement("script");
@@ -22,7 +22,7 @@ function startTracking() {
     (window.clarity.q = window.clarity.q || []).push(arguments);
   };
   window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
-  loadScript("https://www.clarity.ms/tag/" + CLARITY_ID);
+  if (CLARITY_ID !== "XXXXXXXXXX") loadScript("https://www.clarity.ms/tag/" + CLARITY_ID);
 }
 
 function showBanner() {
